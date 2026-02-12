@@ -1,6 +1,7 @@
 import OpenAI from "openai";
 import * as fs from "fs";
-import { exec } from "child_process";
+import { execSync } from "child_process";
+import z from "zod";
 
 async function main() {
   const [, , flag, prompt] = process.argv;
@@ -19,7 +20,11 @@ async function main() {
     apiKey: apiKey,
     baseURL: baseURL,
   });
-
+  
+  const BashParametersSchema = z.object({
+    command: z.string().describe("The command to execute"),
+  });
+  
   const tools = [
     {
       type: "function",
@@ -129,11 +134,16 @@ async function main() {
         }
 
         if (functionName === "Bash") {
-          const result = await exec(args.command);
+          let output: string;
+          try {
+            output = execSync(args.command, { encoding: "utf-8", timeout: 10000 });
+          } catch (error: any) {
+            output = (error.stdout ?? "") + (error.stderr ?? "");
+          }
           messages.push({
             role: "tool",
             tool_call_id: toolCall.id,
-            content: result.stdout,
+            content: output,
           });
         }
 
