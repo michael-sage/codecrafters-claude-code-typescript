@@ -18,6 +18,8 @@ async function main() {
     baseURL: baseURL,
   });
 
+
+while (true) {
   const response = await client.chat.completions.create({
     model: "anthropic/claude-haiku-4.5",
     messages: [{ role: "user", content: prompt }],
@@ -46,27 +48,11 @@ async function main() {
     throw new Error("no choices in response");
   }
 
-
-  const message = response.choices[0].message;
-
-  if (message.tool_calls && message.tool_calls.length > 0) {
-    const toolCall = message.tool_calls[0];
-    if (toolCall.function.name === "Read") {
-      const args = JSON.parse(toolCall.function.arguments);
-      const filePath = args.file_path;
-      const content = await Bun.file(filePath).text();
-      process.stdout.write(content);
-    }
-  }
-  else {
-    console.log(message.content);
+  const message = response.choices[0].message;  if (!message) {
+    throw new Error("no message in response");
   }
 
-  // You can use print statements as follows for debugging, they'll be visible when running tests.
-  console.error("Logs from your program will appear here!");
-
-  // TODO: Uncomment the lines below to pass the first stage
-  // console.log(response.choices[0].message.content);
+  console.log(message.content);
 }
 
 main();
