@@ -1,4 +1,5 @@
 import OpenAI from "openai";
+import * as fs from "fs";
 
 async function main() {
   const [, , flag, prompt] = process.argv;
@@ -17,12 +18,6 @@ async function main() {
     apiKey: apiKey,
     baseURL: baseURL,
   });
-
-  const messages: Array<{
-    role: "user" | "assistant" | "tool";
-    content?: string;
-    tool_call_id?: string;
-  }> = [{ role: "user", content: prompt }];
 
   const tools = [
     {
@@ -43,6 +38,12 @@ async function main() {
       },
     },
   ];
+
+  const messages: Array<{
+    role: "user" | "assistant" | "tool";
+    content?: string;
+    tool_call_id?: string;
+  }> = [{ role: "user", content: prompt }];
 
   while (true) {
     const response = await client.chat.completions.create({
@@ -87,5 +88,6 @@ async function main() {
     }
     break;
   }
+}
 
 main();
