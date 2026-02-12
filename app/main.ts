@@ -57,7 +57,24 @@ async function main() {
           }
         }
       }
-    }
+    },
+    {
+      type: "function",
+      function: {
+        name: "Bash",
+        description: "Execute a shell command",
+        parameters: {
+          type: "object",
+          required: ["command"],
+          properties: {
+            command: {
+              type: "string",
+              description: "The command to execute"
+            }
+          },
+        },
+      },
+    },
   ];
 
   const messages: Array<{
@@ -107,6 +124,15 @@ async function main() {
             role: "tool",
             tool_call_id: toolCall.id,
             content: "File written successfully",
+          });
+        }
+
+        if (functionName === "Bash") {
+          const result = await Bun.spawn(args.command);
+          messages.push({
+            role: "tool",
+            tool_call_id: toolCall.id,
+            content: result.stdout,
           });
         }
 
