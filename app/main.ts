@@ -46,6 +46,18 @@ async function main() {
     throw new Error("no choices in response");
   }
 
+  
+  const message = response.choices[0].message;
+
+  if (message.tool_calls && message.tool_calls.length > 0) {
+    const toolCall = message.tool_calls[0];
+    if (toolCall.function.name === "Read") {
+      const args = JSON.parse(toolCall.function.arguments);
+      const filePath = args.file_path;
+      const content = await Bun.file(filePath).text();
+      process.stdout.write(content);
+    }
+
   // You can use print statements as follows for debugging, they'll be visible when running tests.
   console.error("Logs from your program will appear here!");
 
