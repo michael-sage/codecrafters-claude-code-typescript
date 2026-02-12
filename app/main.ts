@@ -128,7 +128,7 @@ async function main() {
         }
 
         if (functionName === "Bash") {
-          const result = await Bun.spawn(args.command);
+          const result = await exec(args.command);
           messages.push({
             role: "tool",
             tool_call_id: toolCall.id,
