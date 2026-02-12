@@ -46,7 +46,7 @@ async function main() {
     throw new Error("no choices in response");
   }
 
-  
+
   const message = response.choices[0].message;
 
   if (message.tool_calls && message.tool_calls.length > 0) {
@@ -57,6 +57,10 @@ async function main() {
       const content = await Bun.file(filePath).text();
       process.stdout.write(content);
     }
+  }
+  else {
+    console.log(message.content);
+  }
 
   // You can use print statements as follows for debugging, they'll be visible when running tests.
   console.error("Logs from your program will appear here!");
