@@ -100,6 +100,24 @@ async function main() {
             content: fileContent,
           });
         }
+
+        if (functionName === "Write") {
+          fs.writeFileSync(args.file_path, args.content);
+          messages.push({
+            role: "tool",
+            tool_call_id: toolCall.id,
+            content: "File written successfully",
+          });
+        }
+
+        if (functionName === "Append") {
+          fs.appendFileSync(args.file_path, args.content);
+          messages.push({
+            role: "tool",
+            tool_call_id: toolCall.id,
+            content: "File appended successfully",
+          });
+        }
       }
       continue;
     }
