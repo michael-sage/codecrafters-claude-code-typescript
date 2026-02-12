@@ -20,10 +20,6 @@ async function main() {
     baseURL: baseURL,
   });
   
-  const BashParametersSchema = z.object({
-    command: z.string().describe("The command to execute"),
-  });
-  
   const tools = [
     {
       type: "function",
